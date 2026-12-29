@@ -366,6 +366,21 @@ namespace SportTabolo
             rules.Controls.Add(pnlBasket);
             rules.Controls.Add(pnlVolley);
             left.Controls.Add(rules);
+
+            Panel updates = MakeCard(12, 692, 496, 148);
+            updates.Controls.Add(MakeCaption("Обновления", 12, 8));
+            lblUpdate = MakeLabel("Версия " + AppVersion.Current + ". Нажмите «Проверить обновления».", 10f, FontStyle.Regular, TextDim);
+            lblUpdate.Location = new Point(12, 36);
+            lblUpdate.Size = new Size(472, 42);
+            updates.Controls.Add(lblUpdate);
+            Button btnUpdateCheck = MakeButton("Проверить обновления", 12, 90, 230, 36, CardAlt);
+            btnUpdateCheck.Click += delegate { CheckForUpdates(); };
+            updates.Controls.Add(btnUpdateCheck);
+            btnUpdateApply = MakeButton("Обновить", 252, 90, 230, 36, Good);
+            btnUpdateApply.Enabled = false;
+            btnUpdateApply.Click += delegate { ApplyUpdate(); };
+            updates.Controls.Add(btnUpdateApply);
+            left.Controls.Add(updates);
         }
 
         void BuildRight(Panel right)
@@ -554,18 +569,6 @@ namespace SportTabolo
             vmixHint.Location = new Point(12, 356);
             vmixHint.Size = new Size(780, 28);
             net.Controls.Add(vmixHint);
-            net.Controls.Add(MakeCaption("Обновления", 12, 392));
-            lblUpdate = MakeLabel("Версия " + AppVersion.Current + ". Нажмите «Проверить обновления».", 10f, FontStyle.Regular, TextDim);
-            lblUpdate.Location = new Point(12, 416);
-            lblUpdate.Size = new Size(520, 40);
-            net.Controls.Add(lblUpdate);
-            Button btnUpdateCheck = MakeButton("Проверить обновления", 548, 414, 220, 30, CardAlt);
-            btnUpdateCheck.Click += delegate { CheckForUpdates(); };
-            net.Controls.Add(btnUpdateCheck);
-            btnUpdateApply = MakeButton("Обновить", 548, 448, 220, 30, Good);
-            btnUpdateApply.Enabled = false;
-            btnUpdateApply.Click += delegate { ApplyUpdate(); };
-            net.Controls.Add(btnUpdateApply);
 
             right.Controls.Add(net);
             right.Controls.Add(bg);
